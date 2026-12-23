@@ -12,7 +12,7 @@ function wear(dark: boolean) {
     ?.setAttribute("content", dark ? "#090909" : "#f6f6f4")
 }
 
-/** Dark from sunset to sunrise in Porto, until someone switches. Switching back goes back to following the sun. */
+/** Every visit follows the sun in Porto. Switching lasts until the page is loaded again, and isn't stored. */
 export function ThemeDrop() {
   const [dark, setDark] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
@@ -35,12 +35,6 @@ export function ThemeDrop() {
     const followSun = next === isNight()
     if (followSun) delete root.dataset.mode
     else root.dataset.mode = next ? "dark" : "light"
-    try {
-      if (followSun) localStorage.removeItem("theme")
-      else localStorage.setItem("theme", root.dataset.mode!)
-    } catch {
-      // Private windows may refuse storage. The choice then lasts until the page closes.
-    }
     wear(next)
     setDark(next)
     button.current!.classList.remove("go")

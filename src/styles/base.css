@@ -166,7 +166,7 @@ body {
   position: fixed;
   left: 0;
   top: 0;
-  width: 100%;
+  width: 100vw; /* runs under the scrollbar, so the ink keeps its shape when one appears */
   height: 100lvh;
   display: block;
   pointer-events: none;
@@ -200,6 +200,8 @@ main {
   padding-inline: max(4.5vw, 20px);
 }
 nav {
+  /* the menu and the drop stay put when a scrollbar comes and goes */
+  padding-right: calc(max(4.5vw, 20px) - (100vw - 100%));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -481,7 +483,7 @@ h1 {
 /* theme button: a drop of ink in the corner, quiet until hovered, when it splits and shows the accent inside */
 #theme {
   position: fixed;
-  right: max(10px, env(safe-area-inset-right));
+  right: calc(max(10px, env(safe-area-inset-right)) - (100vw - 100%));
   bottom: 10px;
   z-index: 2;
   display: grid;

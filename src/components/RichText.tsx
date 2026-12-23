@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from "react"
 import { GitHub, Mail, X } from "@/components/icons"
 import { SmartLink } from "@/components/SmartLink"
 import { hrefOf } from "@/lib/content"
-import { optical } from "@/lib/optical"
+import { opticalText } from "@/lib/optical"
 import { site } from "@/lib/site"
 
 /** Lexical's nodes, as loosely as this file needs them. */
@@ -78,7 +78,7 @@ export function Inline({ nodes = [], ...options }: { nodes?: Node[] } & Options)
 /** A page's intro: its paragraphs, each with the class the page wants. */
 export function Paragraphs({ of, className, ...options }: { of: unknown; className?: string } & Options) {
   return nodesOf(of).map((node, i) => (
-    <p key={i} className={className} style={className === "in" ? optical(textOf(node.children)) : undefined}>
+    <p key={i} className={className} style={className ? opticalText(textOf(node.children)) : undefined}>
       <Inline nodes={node.children} {...options} />
     </p>
   ))
