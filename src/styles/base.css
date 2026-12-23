@@ -391,7 +391,7 @@ h1 {
 
 .soc {
   display: flex;
-  margin: 12px 0 -12px -12px;
+  margin: 12px 0 -13px -13px;
 }
 .soc a {
   display: grid;
@@ -401,9 +401,19 @@ h1 {
 }
 .soc svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   fill: currentColor;
+}
+#home .soc {
+  margin: 8px 0 -14px -14px;
+}
+#home .soc a + a {
+  margin-left: -8px;
+}
+#home .soc svg {
+  width: 16px;
+  height: 16px;
 }
 .ab {
   margin-top: clamp(34px, 6vh, 60px);

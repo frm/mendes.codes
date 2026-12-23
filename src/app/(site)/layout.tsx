@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next"
+import type { Metadata } from "next"
 import localFont from "next/font/local"
 import type { ReactNode } from "react"
 
@@ -37,13 +37,6 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { siteName: site.name, type: "website", locale: "en_GB" },
     twitter: { card: "summary_large_image", creator: "@frmworks" },
   }
-}
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#090909" },
-  ],
 }
 
 export default async function Layout({ children }: { children: ReactNode }) {

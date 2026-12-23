@@ -3,38 +3,45 @@
 import { useEffect, useRef, useState } from "react"
 
 import { Drop } from "@/components/icons"
+import { isNight } from "@/lib/sun"
 
-/** Follows the system until someone switches. Switching back to what the system uses goes back to following it. */
+function wear(dark: boolean) {
+  document.documentElement.classList.toggle("dk", dark)
+  document
+    .querySelector<HTMLMetaElement>("meta[name=theme-color]")
+    ?.setAttribute("content", dark ? "#090909" : "#f6f6f4")
+}
+
+/** Dark from sunset to sunrise in Porto, until someone switches. Switching back goes back to following the sun. */
 export function ThemeDrop() {
   const [dark, setDark] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const system = matchMedia("(prefers-color-scheme: dark)")
     const show = () => {
       const chosen = document.documentElement.dataset.mode
-      const on = chosen ? chosen === "dark" : system.matches
-      document.documentElement.classList.toggle("dk", on)
+      const on = chosen ? chosen === "dark" : isNight()
+      wear(on)
       setDark(on)
     }
     show()
-    system.addEventListener("change", show)
-    return () => system.removeEventListener("change", show)
+    const clock = setInterval(show, 60_000)
+    return () => clearInterval(clock)
   }, [])
 
   function toggle() {
     const root = document.documentElement
     const next = !dark
-    const followSystem = next === matchMedia("(prefers-color-scheme: dark)").matches
-    if (followSystem) delete root.dataset.mode
+    const followSun = next === isNight()
+    if (followSun) delete root.dataset.mode
     else root.dataset.mode = next ? "dark" : "light"
     try {
-      if (followSystem) localStorage.removeItem("theme")
+      if (followSun) localStorage.removeItem("theme")
       else localStorage.setItem("theme", root.dataset.mode!)
     } catch {
       // Private windows may refuse storage. The choice then lasts until the page closes.
     }
-    root.classList.toggle("dk", next)
+    wear(next)
     setDark(next)
     button.current!.classList.remove("go")
     void button.current!.offsetWidth

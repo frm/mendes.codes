@@ -1,11 +1,9 @@
 import type { Metadata } from "next"
 
-import { GitHub, X } from "@/components/icons"
 import { Inline, nodesOf, Paragraphs, textOf } from "@/components/RichText"
-import { SmartLink } from "@/components/SmartLink"
+import { Social } from "@/components/Social"
 import { getGlobal } from "@/lib/content"
 import { optical } from "@/lib/optical"
-import { site } from "@/lib/site"
 
 export async function generateMetadata(): Promise<Metadata> {
   const { intro } = await getGlobal.about()
@@ -19,14 +17,7 @@ export default async function About() {
       <div className="t">
         <h1 style={optical("About")}>About</h1>
         <Paragraphs of={intro} className="in" />
-        <div className="soc">
-          <SmartLink href={site.github} aria-label="GitHub" title="GitHub">
-            <GitHub />
-          </SmartLink>
-          <SmartLink href={site.x} aria-label="X" title="X">
-            <X />
-          </SmartLink>
-        </div>
+        <Social />
         <dl className="ab">
           {sections?.map(({ id, label, text }) => (
             <div key={id}>
