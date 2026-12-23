@@ -1,0 +1,339 @@
+/* treasure hunt post: puzzles sit in the page like the code does, a bit wider than the text */
+.hu .t {
+  width: auto;
+}
+.hu h1 {
+  margin-right: 0 !important;
+}
+.hu [hidden] {
+  display: none !important;
+}
+.hu .pr {
+  max-width: 608px;
+}
+.hu .hb > .pr:first-child {
+  margin-top: 44px;
+}
+.hu .rv > .pr {
+  margin-top: 28px;
+}
+.hu .rv.new {
+  animation: in 0.9s both;
+}
+.hu .mode button,
+.hu .again {
+  font: 600 14px/20px var(--f);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  margin-right: 22px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--ac);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
+}
+.hu .mode button:hover,
+.hu .again:hover {
+  color: var(--ac);
+}
+.cd.wrap code {
+  width: auto;
+}
+.cd.wrap span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ft button {
+  font-weight: 450 !important;
+  color: var(--soft) !important;
+}
+.over .sy:empty {
+  min-height: 14px;
+}
+.pz input[type="text"] {
+  font: 500 15px/24px var(--mono);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 4px 0;
+  outline: 0;
+  box-shadow: 0 1px var(--cp);
+  min-width: 0;
+}
+.pz input[type="text"]:focus {
+  box-shadow: 0 1.5px var(--ac);
+}
+.pz input::placeholder {
+  color: var(--cp);
+  opacity: 0.75;
+}
+.pz form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 22px;
+}
+.pz form button {
+  margin: 0;
+}
+.ad {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+  font: 500 15px/24px var(--mono);
+  color: var(--cp);
+}
+.ad input {
+  flex: 1;
+  width: 100%;
+}
+.pz .n {
+  color: var(--cp);
+}
+.msg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  margin-bottom: 18px;
+}
+.msg .w {
+  display: flex;
+  gap: 3px;
+}
+.msg .pt {
+  align-self: flex-start;
+  font-size: 26px;
+  line-height: 34px;
+  color: var(--cp);
+}
+.pz .gl {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  padding: 4px 3px;
+  text-decoration: none;
+  border-radius: 3px;
+}
+.gl svg {
+  width: 25px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gl u {
+  height: 20px;
+  font: 640 15px/20px var(--f);
+  text-decoration: none;
+  color: var(--ac);
+}
+.gl s {
+  position: absolute;
+  top: -10px;
+  font: 500 10px/12px var(--mono);
+  text-decoration: none;
+  color: var(--cp);
+}
+.gl.sel {
+  color: var(--ac);
+  background: var(--hl);
+}
+.chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 4px;
+  margin-top: 14px;
+  padding-top: 14px;
+  box-shadow: 0 -1px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.chart .gl u {
+  color: var(--ink);
+}
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px;
+}
+.raw,
+.out {
+  font: 400 11px/14px var(--mono);
+  color: var(--ink);
+  overflow: auto;
+  height: 364px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.out {
+  white-space: pre;
+  font-size: min(9.4px, 1.02vw);
+  line-height: 1.17;
+}
+.out.tx {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 20px;
+}
+.res canvas {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  aspect-ratio: 1;
+  border: 14px solid #fff;
+  image-rendering: pixelated;
+}
+.two {
+  margin-top: 14px;
+}
+.two label:not(.ad) {
+  display: grid;
+  flex: 1 1 160px;
+}
+.f2 input {
+  flex: 0 1 7em;
+  width: 7em;
+  text-align: right;
+}
+.pz > canvas {
+  display: block;
+  width: 100%;
+}
+.dec {
+  margin-top: 12px;
+  min-height: 24px;
+  font: 500 15px/24px var(--mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.sq {
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+}
+.im {
+  position: relative;
+}
+.im canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.scan-l {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--ac);
+}
+.col {
+  display: grid;
+  justify-items: start;
+}
+.tr {
+  margin-top: 14px;
+  font: 500 15px/24px var(--mono);
+  color: var(--ink);
+  min-height: 120px;
+}
+.sq .lb {
+  margin-top: 0;
+}
+.tm {
+  gap: 10px !important;
+  font: 500 15px/24px var(--mono);
+  margin-top: 8px;
+}
+.tm input {
+  flex: 1;
+}
+.pz[data-p="bacon"] .tools {
+  margin-top: 10px;
+}
+.pz[data-p="bacon"] .tools button {
+  font: 400 13.6px/20px var(--mono);
+  text-align: left;
+}
+.rl .mode {
+  margin-top: 20px;
+}
+.clk {
+  margin-top: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.clk span {
+  display: inline-block;
+  width: 2.4em;
+}
+.clk b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.toc a:not([href]) {
+  opacity: 0.45;
+}
+.tally {
+  margin-top: 56px;
+}
+.tally .big {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 48px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.tally b {
+  display: block;
+  font: 640 clamp(26.5px, 3.1vw, 41.5px)/1.15 var(--f);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.tally p + p {
+  margin-top: 14px;
+}
+@media (min-width: 1100px) {
+  .hu .t {
+    grid-template-columns: clamp(150px, 14vw, 200px) minmax(0, 1fr);
+  }
+  .hb {
+    grid-column: 2;
+  }
+}
+@media (max-width: 700px) {
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .raw {
+    height: 150px;
+  }
+  .out {
+    height: auto;
+    min-height: 120px;
+    font-size: 2.05vw;
+  }
+  .msg {
+    gap: 14px 20px;
+  }
+  .gl svg {
+    width: 21px;
+    height: 26px;
+  }
+  .tr {
+    min-height: 72px;
+  }
+  .pz input[type="text"] {
+    font-size: 16px;
+  }
+  .pz[data-p="hash"] input {
+    font-size: 12px;
+  }
+  .clk,
+  .rl .mode {
+    display: none;
+  }
+}

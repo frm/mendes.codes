@@ -1,0 +1,188 @@
+{
+  "setup-by-hand": {
+    "label": "Onboarding: set it up by hand (game)",
+    "script": "onboarding",
+    "attrs": {
+      "className": "pz tmx",
+      "data-week": "",
+      "role": "group",
+      "aria-label": "Game: set up the project by hand"
+    },
+    "html": "<div class=\"wk\"><p class=\"wk-t\">Monday, 09:00</p><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class=\"log\" tabindex=\"0\" aria-label=\"Terminal\" aria-live=\"polite\"></div><div class=\"tools\"></div>"
+  },
+  "recording-server": {
+    "label": "Onboarding: recording of bin/server",
+    "script": "onboarding",
+    "attrs": {
+      "className": "pz tmx",
+      "data-rec": "server",
+      "role": "group",
+      "aria-label": "A recording of bin/server"
+    },
+    "html": "<div class=\"log\" tabindex=\"0\" aria-label=\"Terminal\"></div><button type=\"button\" class=\"go\">Run bin/server</button>"
+  },
+  "recording-lint": {
+    "label": "Onboarding: recording of bin/lint",
+    "script": "onboarding",
+    "attrs": {
+      "className": "pz tmx",
+      "data-rec": "lint",
+      "role": "group",
+      "aria-label": "A recording of bin/lint"
+    },
+    "html": "<div class=\"log\" tabindex=\"0\" aria-label=\"Terminal\"></div><button type=\"button\" class=\"go\">Run bin/lint</button>"
+  },
+  "recording-setup": {
+    "label": "Onboarding: recording of bin/setup",
+    "script": "onboarding",
+    "attrs": {
+      "className": "pz tmx",
+      "data-rec": "setup",
+      "role": "group",
+      "aria-label": "A recording of bin/setup"
+    },
+    "html": "<div class=\"log\" tabindex=\"0\" aria-label=\"Terminal\"></div><button type=\"button\" class=\"go\">Run bin/setup</button><div class=\"wk-r\" hidden><p class=\"hl\"></p><div class=\"rows\"><p class=\"rw\"><span>By hand</span><span class=\"br\"><i style=\"flex-grow:1\"></i></span><b>1 week</b></p><p class=\"rw\"><span>bin/setup</span><span class=\"br z\"><i class=\"see\"></i></span><b>28 s</b></p></div><p class=\"lg note\"></p></div>"
+  },
+  "nvim-ci": {
+    "label": "Neovim: recording of the CI status",
+    "script": "nvim",
+    "attrs": {
+      "className": "pz tmx nv",
+      "role": "group",
+      "aria-label": "A recording of nvim with the CI status in its status bar"
+    },
+    "html": "<div class=\"log\" tabindex=\"0\" aria-label=\"Terminal\"></div><div class=\"nv-t\"><button type=\"button\" class=\"go\">Play the recording</button><a href=\"https://asciinema.org/a/5ynHiyckpQmQP7oWYI6HsVKKI\">Original on asciinema</a></div>"
+  },
+  "overhead-dance": {
+    "label": "Overhead: the cmd+tab dance (game)",
+    "script": "overhead",
+    "attrs": {
+      "className": "pz gm",
+      "data-game": "dance",
+      "role": "group",
+      "aria-label": "Game: the cmd+tab dance"
+    },
+    "html": "<div class=\"desk\" tabindex=\"-1\"><div class=\"sps\">\n<div class=\"sp\"><div class=\"win br-w\"><p class=\"tb\"><span></span><span></span><span></span><em>localhost:4000</em></p><div class=\"pg\"><p class=\"pgt\">The duck shop</p><p class=\"pgl\"></p><p class=\"pgl s\"></p><span class=\"pgb\">Buy a rubber duck</span></div></div></div>\n<div class=\"sp\"><div class=\"win ed\"><pre><span class=\"ln\">1</span><i class=\"m\">.buy</i> <i class=\"p\">{</i>\n<span class=\"ln\">2</span>  <i class=\"a\">padding:</i> 12px 20px<i class=\"p\">;</i>\n<span class=\"ln\">3</span>  <i class=\"a\">background:</i> <i class=\"f\">var</i><i class=\"p\">(</i>--new-colour<i class=\"p\">);</i>\n<span class=\"ln\">4</span><i class=\"p\">}</i>\n<span class=\"ln\">5</span><i class=\"c\">/* what colour is it now? */</i></pre><div class=\"ans\"></div><p class=\"st\"><b>NORMAL</b> shop.css <span>saved</span></p></div></div>\n<div class=\"sp\"><div class=\"win ct2\"><p class=\"ch\"># random</p><p><b>rui</b> anyone up for lunch?</p><p><b>ana</b> it’s 11:15</p><p><b>rui</b> so that’s a yes</p><p class=\"ch-box\"><span class=\"ch-in\"></span></p></div></div>\n</div><div class=\"swt\" hidden></div><div class=\"veil\"><button type=\"button\">Start</button></div></div>\n<div class=\"keys tools\"></div><p class=\"sy\" aria-live=\"polite\"></p><div class=\"out2\" hidden><p class=\"hl\"></p><div class=\"rows\"></div><p class=\"lg\"><i class=\"see\"></i> looking at your page <i></i> everything else</p></div>"
+  },
+  "overhead-shortcut": {
+    "label": "Overhead: the shortcut (game)",
+    "script": "overhead",
+    "attrs": {
+      "className": "pz gm",
+      "data-game": "short",
+      "role": "group",
+      "aria-label": "Game: the shortcut"
+    },
+    "html": "<div class=\"desk\" tabindex=\"-1\"><div class=\"sps\">\n<div class=\"sp\"><div class=\"win br-w\"><p class=\"tb\"><span></span><span></span><span></span><em>localhost:4000</em></p><div class=\"pg\"><p class=\"pgt\">The duck shop</p><p class=\"pgl\"></p><p class=\"pgl s\"></p><span class=\"pgb\">Buy a rubber duck</span></div></div></div>\n<div class=\"sp\"><div class=\"win ed\"><pre><span class=\"ln\">1</span><i class=\"m\">.buy</i> <i class=\"p\">{</i>\n<span class=\"ln\">2</span>  <i class=\"a\">padding:</i> 12px 20px<i class=\"p\">;</i>\n<span class=\"ln\">3</span>  <i class=\"a\">background:</i> <i class=\"f\">var</i><i class=\"p\">(</i>--new-colour<i class=\"p\">);</i>\n<span class=\"ln\">4</span><i class=\"p\">}</i>\n<span class=\"ln\">5</span><i class=\"c\">/* what colour is it now? */</i></pre><div class=\"ans\"></div><p class=\"st\"><b>NORMAL</b> shop.css <span>saved</span></p></div></div>\n<div class=\"sp\"><div class=\"win ct2\"><p class=\"ch\"># random</p><p><b>rui</b> anyone up for lunch?</p><p><b>ana</b> it’s 11:15</p><p><b>rui</b> so that’s a yes</p><p class=\"ch-box\"><span class=\"ch-in\"></span></p></div></div>\n</div><div class=\"swt\" hidden></div><div class=\"veil\"><button type=\"button\">Start</button></div></div>\n<div class=\"keys tools\"></div><p class=\"sy\" aria-live=\"polite\"></p><div class=\"out2\" hidden><p class=\"hl\"></p><div class=\"rows\"></div><p class=\"lg\"><i class=\"see\"></i> looking at your page <i></i> everything else</p><div class=\"day\" hidden><label class=\"sl\"><input type=\"range\" autocomplete=\"off\" min=\"10\" max=\"300\" step=\"10\" value=\"60\" aria-label=\"Refreshes a day\"><span class=\"n\"></span></label><p class=\"yr\"></p></div></div>"
+  },
+  "bloom-filter": {
+    "label": "Bloom filter: the ring (use it in a Scroll steps block)",
+    "script": "bloom",
+    "attrs": {
+      "className": "fg"
+    },
+    "html": "<div class=\"ring\"><canvas aria-hidden=\"true\"></canvas><div class=\"mid\"><p class=\"vb\"></p><p class=\"wd\"></p><form hidden autocomplete=\"off\"><input type=\"text\" maxlength=\"18\" aria-label=\"A word\" placeholder=\"any word\" autocapitalize=\"off\" autocorrect=\"off\" spellcheck=\"false\" enterkeyhint=\"done\"><div><button type=\"submit\">Add</button><button type=\"button\" data-do=\"test\">Test</button></div></form><p class=\"vd\"></p></div></div><p class=\"cp\" aria-live=\"polite\"></p><div class=\"ct\" hidden><button type=\"button\" data-do=\"guess\">Try to fool it for me</button><button type=\"button\" data-do=\"pour\">Add five words</button><button type=\"button\" data-do=\"wipe\">Empty it</button></div>"
+  },
+  "hunt-mode": {
+    "label": "Treasure hunt: “Just let me read” button",
+    "script": "hunt",
+    "tag": "p",
+    "attrs": {
+      "className": "mode"
+    },
+    "html": "<button type=\"button\">Just let me read</button>"
+  },
+  "hunt-cipher": {
+    "label": "Treasure hunt: the cipher",
+    "script": "hunt",
+    "attrs": {
+      "className": "pz",
+      "data-p": "cipher",
+      "role": "group",
+      "aria-label": "Puzzle: the cipher",
+      "data-hints": "[\"It’s English, one symbol per letter.\", \"The first word has two letters. So do the ones after “USE THE”.\", \"Google it. That’s what I ended up doing.\"]"
+    },
+    "html": "<div class=\"msg\"></div><div class=\"tools\"></div><div class=\"chart\" hidden></div><p class=\"sy\" aria-live=\"polite\"></p><div class=\"ft\"></div>"
+  },
+  "hunt-hash": {
+    "label": "Treasure hunt: the hash",
+    "script": "hunt",
+    "attrs": {
+      "className": "pz",
+      "data-p": "hash",
+      "role": "group",
+      "aria-label": "Puzzle: the hash",
+      "data-hints": "[\"Read the message again. Literally.\", \"Use the Qm prefix. On this one too.\", \"That leaves you one character too many. Look at what comes right after the hash in the image. Is that G really part of it?\"]"
+    },
+    "html": "<form><label class=\"ad\"><span>ipfs/</span><input type=\"text\" aria-label=\"The IPFS hash\" placeholder=\"\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\"></label><button type=\"submit\">Fetch it</button></form><p class=\"n\"></p><p class=\"sy\" aria-live=\"polite\"></p><div class=\"ft\"></div>"
+  },
+  "hunt-rle": {
+    "label": "Treasure hunt: the numbers",
+    "script": "hunt",
+    "attrs": {
+      "className": "pz",
+      "data-p": "rle",
+      "role": "group",
+      "aria-label": "Puzzle: the numbers",
+      "data-hints": "[\"Add up the numbers in any line. It’s always 67.\", \"Every line has the same width. Think of it as a grid.\", \"4 2#4 is four spaces, two #, four spaces.\"]"
+    },
+    "html": "<div class=\"duo\"><pre class=\"raw\" tabindex=\"0\">66 1\n66 1\n4 14#6 2#8 4#2 6#2 14#4 1\n4 2#10 2#2 6#4 10#8 2#10 2#4 1\n4 2#2 6#2 2#2 2#8 4#2 6#2 2#2 2#2 6#2 2#4 1\n4 2#2 6#2 2#4 2#6 2#2 2#4 6#2 2#2 6#2 2#4 1\n4 2#2 6#2 2#2 6#2 2#2 4#2 4#6 2#2 6#2 2#4 1\n4 2#10 2#2 2#2 2#4 2#2 4#4 2#4 2#10 2#4 1\n4 14#2 2#2 2#2 2#2 2#2 2#2 2#2 2#2 14#4 1\n20 2#2 4#2 2#2 8#2 2#20 1\n4 4#2 2#4 4#6 10#8 2#2 6#2 4#6 1\n8 8#2 2#2 2#2 8#2 6#2 8#2 8#4 1\n4 6#2 6#10 6#8 4#4 4#4 2#6 1\n4 12#2 2#2 4#2 2#2 2#2 2#6 4#8 2#2 2#4 1\n8 2#6 4#4 6#4 8#2 6#4 2#2 2#6 1\n6 8#4 4#4 2#10 2#2 6#10 2#6 1\n6 4#6 2#12 4#16 12#4 1\n4 2#2 4#2 2#10 2#2 2#2 2#2 6#2 2#2 2#2 2#4 2#4 1\n6 2#8 2#2 4#2 2#6 2#2 2#2 6#6 2#2 4#4 1\n8 6#4 4#2 2#2 2#2 2#2 2#2 2#2 6#4 8#4 1\n4 2#2 2#6 4#2 2#2 4#6 6#2 2#2 6#2 6#4 1\n8 2#4 2#8 6#2 4#2 4#2 2#2 2#4 2#2 4#4 1\n4 2#4 4#2 2#2 2#2 2#2 2#10 14#2 4#6 1\n20 2#4 6#4 4#2 4#6 2#2 4#6 1\n4 14#2 2#6 6#6 2#2 2#2 2#2 8#6 1\n4 2#10 2#4 8#4 2#6 4#6 2#2 2#2 2#4 1\n4 2#2 6#2 2#4 2#2 4#2 2#2 4#4 10#6 2#4 1\n4 2#2 6#2 2#2 2#4 2#2 4#2 6#6 6#2 4#6 1\n4 2#2 6#2 2#8 2#12 2#2 4#4 4#4 2#4 1\n4 2#10 2#2 4#2 4#2 2#2 12#4 2#4 2#6 1\n4 14#2 16#2 2#4 6#4 2#2 2#6 1\n66 1\n66 1</pre><div class=\"res\"><pre class=\"out\" dir=\"ltr\"></pre><canvas hidden role=\"img\" aria-label=\"A QR code\"></canvas><div class=\"two\" hidden><form class=\"f1\"><label>What does it say? <input type=\"text\" aria-label=\"What the QR code says\" placeholder=\"\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\"></label><button type=\"submit\">Check</button><button type=\"button\" class=\"scan\">Scan it for me</button></form><form class=\"f2\" hidden><label class=\"ad\"><input type=\"text\" aria-label=\"Where the tiny hash goes\" placeholder=\"where?\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\"><span>.com/96f493f1</span></label><button type=\"submit\">Go</button></form></div></div></div><p class=\"lb\">Read it as</p><div class=\"tools\"></div><p class=\"sy\" aria-live=\"polite\"></p><div class=\"ft\"></div>"
+  },
+  "hunt-grail": {
+    "label": "Treasure hunt: the scream",
+    "script": "hunt",
+    "attrs": {
+      "className": "pz",
+      "data-p": "grail",
+      "role": "group",
+      "aria-label": "Puzzle: the scream",
+      "data-hints": "[\"There are only two kinds of letters.\", \"Two kinds means ones and zeros. There are 32 of them.\", \"What on the internet has 32 bits, usually written as four numbers?\"]"
+    },
+    "html": "<canvas role=\"img\" aria-label=\"aaaaaaaaaarrrrrrrrrrggggggghhhhh, with each letter drawn in plus or minus signs: - - + - - - + + + + - - + + - + - + + - + + + + - + + - + + - -\"></canvas><div class=\"tools\"></div><label class=\"sl\"><input type=\"range\" autocomplete=\"off\" min=\"1\" max=\"16\" value=\"1\" step=\"1\" aria-label=\"How many letters at a time\"><span class=\"n\"></span></label><p class=\"dec\"></p><button type=\"button\" class=\"go\">Knock on that address</button><p class=\"sy\" aria-live=\"polite\"></p><div class=\"ft\"></div>"
+  },
+  "hunt-syn": {
+    "label": "Treasure hunt: the image",
+    "script": "hunt",
+    "attrs": {
+      "className": "pz",
+      "data-p": "syn",
+      "role": "group",
+      "aria-label": "Puzzle: the image",
+      "data-hints": "[\"Synesthesia is when your senses get mixed up, and you hear colours or see sounds.\", \"A PNG has four channels: red, green, blue and transparency.\", \"Leave only alpha on, then listen.\"]"
+    },
+    "html": "<div class=\"duo sq\"><div class=\"im\"><canvas role=\"img\" aria-label=\"An abstract painting covered in noise\"></canvas><i class=\"scan-l\" hidden></i></div><div><p class=\"lb\">Channels</p><div class=\"tools col\"></div><button type=\"button\" class=\"lis\">Listen to it</button><p class=\"tr\" hidden></p></div></div><p class=\"sy\" aria-live=\"polite\"></p><div class=\"ft\"></div>"
+  },
+  "hunt-bacon": {
+    "label": "Treasure hunt: the server",
+    "script": "hunt",
+    "attrs": {
+      "className": "pz",
+      "data-p": "bacon",
+      "role": "group",
+      "aria-label": "Puzzle: the server",
+      "data-hints": "[\"“Hurry up with that edible,” said the quizmaster. I spent an hour convinced it was QUIC. It wasn’t.\", \"After this you can go live in Montana and raise rabbits. That’s from The Hunt for Red October, and there’s another famous line in it.\", \"Ping it. A ping can carry a little message, written in hex. Small bacon, so lowercase.\", \"Right command, wrong computer.\"]"
+    },
+    "html": "<div class=\"log\" tabindex=\"0\" aria-label=\"Terminal output\"></div><form class=\"tm\"><span>$</span><input type=\"text\" aria-label=\"Type a command\" placeholder=\"type a command\" autocapitalize=\"off\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\"></form><div class=\"tools\"></div><p class=\"sy\" aria-live=\"polite\"></p><div class=\"ft\"></div>"
+  },
+  "hunt-pdu": {
+    "label": "Treasure hunt: the message",
+    "script": "hunt",
+    "attrs": {
+      "className": "pz",
+      "data-p": "pdu",
+      "role": "group",
+      "aria-label": "Puzzle: the message",
+      "data-hints": "[\"A PDU is how phones pack a text message.\", \"A text message fits 160 letters in 140 bytes. Do the maths.\"]"
+    },
+    "html": "<canvas role=\"img\" aria-label=\"The message as a grid of bits\"></canvas><label class=\"sl\"><input type=\"range\" autocomplete=\"off\" min=\"4\" max=\"12\" value=\"8\" step=\"1\" aria-label=\"How many bits per letter\"><span class=\"n\"></span></label><p class=\"dec sr\"></p><p class=\"sy\" aria-live=\"polite\"></p><div class=\"ft\"></div>"
+  },
+  "hunt-tally": {
+    "label": "Treasure hunt: your time against mine",
+    "script": "hunt",
+    "attrs": {
+      "className": "tally",
+      "hidden": true
+    },
+    "html": "<p class=\"big\"><span>You <b class=\"you\"></b></span><span>Me <b>29 hours</b></span></p><p class=\"gv\"></p><p><button type=\"button\" class=\"again\">Play it again</button></p>"
+  }
+}

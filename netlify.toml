@@ -1,9 +1,6 @@
 [build]
-  publish = "public"
-  command = "npm run build"
-  
-[build.environment]
-  NODE_VERSION = "10"
+  command = "npm run deploy"
+  publish = ".next"
 
-[[plugins]]
-  package = "netlify-plugin-gatsby-cache"
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,5 +1,1 @@
-{
-  "trailingComma": "all",
-  "semi": true,
-  "singleQuote": false
-}
+{ "semi": false, "printWidth": 120 }

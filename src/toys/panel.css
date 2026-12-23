@@ -1,0 +1,224 @@
+/* the tinted panel every toy sits in, and the terminal some of them use */
+.pz [hidden] {
+  display: none !important;
+}
+.pz {
+  --m: 22px;
+  margin: 28px calc(-1 * var(--m)) 0;
+  padding: 28px var(--m) 14px;
+  max-width: 904px;
+  background: var(--cb);
+  border-radius: 5px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--rd);
+}
+.log {
+  height: 300px;
+  overflow: auto;
+  font: 400 13.6px/21px var(--mono);
+  color: var(--rd);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.log .cmd {
+  color: var(--ink);
+  margin-top: 10px;
+}
+.log .hit {
+  margin-top: 10px;
+  color: var(--ac);
+  font-weight: 600;
+}
+.log:empty::before {
+  content: "35.205.111.108 is listening.";
+  color: var(--cp);
+}
+.pz button {
+  font: 600 14px/20px var(--f);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  margin-right: 22px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--ac);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
+}
+.pz button:hover {
+  color: var(--ac);
+}
+.pz .tools button {
+  font-weight: 450;
+}
+.pz .tools button[aria-pressed="true"] {
+  color: var(--ac);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
+.pz .tools button[aria-pressed="false"] {
+  text-decoration-color: transparent;
+}
+.sy {
+  min-height: 42px;
+  margin-top: 14px;
+  max-width: 56ch;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--ink);
+}
+.sl {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+.sl input {
+  flex: 0 1 300px;
+  accent-color: var(--ac);
+  min-width: 0;
+}
+.lb {
+  color: var(--cp);
+  margin-top: 18px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 700px) {
+  .pz {
+    --m: 20px;
+    border-radius: 0;
+    padding-top: 22px;
+  }
+}
+.pr > .tmx {
+  margin: 28px calc(-1 * var(--m));
+  max-width: none;
+  padding: 18px var(--m) 14px;
+}
+.tmx .log {
+  height: 290px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.tmx[data-rec] .log {
+  height: 250px;
+}
+.tmx .log:empty::before {
+  content: "project $";
+}
+.tmx .log i {
+  font-style: normal;
+}
+.log .m {
+  color: var(--cm);
+}
+.log .a {
+  color: var(--ca);
+}
+.log .s {
+  color: var(--cs);
+}
+.log .c,
+.log .p {
+  color: var(--cp);
+}
+.log .k {
+  color: var(--ck);
+}
+.tmx .tools {
+  margin-top: 12px;
+  min-height: 36px;
+}
+.pz .go {
+  font-weight: 600;
+}
+.pz .go:disabled {
+  color: var(--cp);
+  text-decoration-color: transparent;
+  cursor: default;
+}
+.tmx .go {
+  margin-top: 10px;
+}
+@media (max-width: 700px) {
+  .tmx .log {
+    font-size: 12px;
+  }
+}
+/* results: a line and a few bars */
+.out2 {
+  margin-top: 20px;
+  padding-bottom: 12px;
+}
+.hl {
+  max-width: 24em;
+  font: 640 21.25px/28px var(--f);
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.rows {
+  margin-top: 16px;
+}
+.rw {
+  display: grid;
+  grid-template-columns: 5.2em 1fr 3.6em;
+  align-items: center;
+  gap: 12px;
+}
+.rw + .rw {
+  margin-top: 8px;
+}
+.rw b {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.br {
+  display: flex;
+  gap: 1px;
+  height: 18px;
+  min-width: 12px;
+}
+.br i {
+  flex-basis: 0;
+  background: var(--ac);
+}
+.br i.see {
+  background: var(--ink);
+}
+.lg {
+  margin-top: 12px;
+  font-size: 13.6px;
+  color: var(--cp);
+}
+.lg i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  background: var(--ac);
+}
+.lg i + i,
+.lg .see + * {
+  margin-left: 14px;
+}
+.lg .see {
+  background: var(--ink);
+}
+.yr {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--ink);
+}

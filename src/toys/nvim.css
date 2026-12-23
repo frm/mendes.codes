@@ -1,0 +1,62 @@
+/* neovim: the asciicast inside the text */
+.nv .log {
+  height: 464px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.nv .sh > div {
+  min-height: 20px;
+}
+.nv .ed {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.nv .ed b {
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1ch;
+  text-align: right;
+  font-weight: 400;
+  color: var(--cp);
+  user-select: none;
+}
+.nv .ed div:first-child b {
+  text-align: left;
+  color: var(--ink);
+}
+.nv .sb {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2ch;
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+.nv .sb i {
+  color: var(--ac);
+}
+.nv .cu {
+  display: inline-block;
+  width: 1ch;
+  height: 1.25em;
+  vertical-align: -0.25em;
+  background: var(--ink);
+}
+.nv-t {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+.nv-t a {
+  font-size: 13.6px;
+}

@@ -1,4 +1,8 @@
-.cache
-package.json
+src/payload-types.ts
+src/migrations
+src/toys/toys.json
+src/toys/recordings.json
+src/seed/content.json
+src/app/(payload)/admin/importMap.js
+.next
 package-lock.json
-public

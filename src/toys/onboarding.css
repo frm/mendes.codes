@@ -1,0 +1,38 @@
+/* unsucking your project onboarding: terminals inside the text */
+.wk {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  margin-bottom: 14px;
+}
+.wk-t {
+  grid-column: 1/-1;
+  font: 640 21.25px/28px var(--f);
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.wk i {
+  height: 4px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.wk i b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--ac);
+}
+.wk-r {
+  margin-top: 16px;
+  padding-bottom: 10px;
+}
+.wk-r .rw {
+  grid-template-columns: 5.4em 1fr 4em;
+}
+.br.z {
+  min-width: 0;
+}
+.br.z i {
+  flex: none;
+  width: max(1px, 0.02%);
+}

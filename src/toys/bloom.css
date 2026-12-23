@@ -1,0 +1,239 @@
+/* bloom filter post: the filter stands beside the story and follows it */
+.bf .t {
+  width: auto;
+}
+.bf h1 {
+  margin-right: 0 !important;
+}
+.bf .t > .pr {
+  max-width: 608px;
+}
+.bf .lab {
+  margin-top: 28px;
+}
+.sts.pr {
+  margin: 0;
+  max-width: none;
+}
+.stp > * + * {
+  margin-top: 21px;
+}
+.stp h2 + * {
+  margin-top: 14px;
+}
+.stp {
+  transition: opacity 0.4s;
+}
+.fg {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+}
+.ring {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+}
+.ring canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mid {
+  position: absolute;
+  inset: 19%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  font-size: 13.6px;
+  line-height: 20px;
+  color: var(--soft);
+}
+.mid .wd,
+.mid input {
+  font: 640 26.5px/34px var(--f);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.mid .vd {
+  min-height: 28px;
+  margin-top: 4px;
+  font: 640 17px/28px var(--f);
+  letter-spacing: -0.01em;
+  color: var(--ac);
+}
+.mid .vb {
+  min-height: 20px;
+}
+.mid input {
+  width: 100%;
+  max-width: 11em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+  caret-color: var(--ac);
+  outline: 0;
+  box-shadow: 0 1.5px var(--line);
+}
+.mid input:focus {
+  box-shadow: 0 1.5px var(--ac);
+}
+.mid input::placeholder {
+  color: var(--soft);
+  opacity: 0.7;
+  font-weight: 450;
+}
+.mid form {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.mid form[hidden],
+.ct[hidden] {
+  display: none;
+}
+.mid form div {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.bf {
+  --line: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.fg button {
+  font: 600 14px/20px var(--f);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 8px 11px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--ac);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
+}
+.fg button:hover {
+  color: var(--ac);
+}
+.cp {
+  min-height: 63px;
+  max-width: 27em;
+  margin-top: 4px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--rd);
+  text-wrap: balance;
+}
+.ct {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2px;
+}
+.ct button {
+  font-weight: 450;
+  color: var(--soft);
+}
+@media (min-width: 900px) {
+  .lab {
+    display: grid;
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 4vw, 72px);
+  }
+  .sts {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .fg {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: start;
+  }
+  .ring {
+    width: min(100%, 560px, 100vh - 210px);
+  }
+  .stp {
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stp:not(.on) {
+    opacity: 0.3;
+  }
+  .stp:last-child {
+    min-height: 100vh;
+  }
+}
+@media (min-width: 1100px) {
+  .bf .t {
+    grid-template-columns: clamp(150px, 14vw, 200px) minmax(0, 1fr);
+  }
+  .bf .rl {
+    grid-row: 2/6;
+  }
+  .bf .lab {
+    grid-column: 2;
+  }
+}
+@media (max-width: 899px) {
+  .fg {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-inline: calc(-1 * max(4.5vw, 20px));
+    padding: 8px 20px 6px;
+    background: var(--bg);
+    box-shadow: 0 1px var(--line);
+  }
+  .ring {
+    width: min(78vw, 40svh);
+  }
+  .mid {
+    inset: 17%;
+  }
+  .mid .wd,
+  .mid input {
+    font-size: 19px;
+    line-height: 26px;
+  }
+  .mid .vd {
+    margin-top: 0;
+    font-size: 14px;
+    line-height: 20px;
+    min-height: 20px;
+  }
+  .mid form div {
+    margin-top: 0;
+  }
+  .fg .mid button {
+    padding: 7px 10px;
+  }
+  .cp {
+    min-height: 42px;
+    font-size: 13.6px;
+    line-height: 21px;
+  }
+  .ct button {
+    padding: 6px 8px;
+    font-size: 13.6px;
+  }
+  .stp {
+    padding: 9svh 0 16svh;
+  }
+  .stp:last-child {
+    padding-bottom: 22svh;
+  }
+  .stp h2 {
+    scroll-margin-top: 62svh;
+  }
+}

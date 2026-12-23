@@ -1,0 +1,23 @@
+/** Languages the code block can colour. The value is Shiki's name for it. */
+export const languages = [
+  { label: "Elixir", value: "elixir" },
+  { label: "Ruby", value: "ruby" },
+  { label: "TypeScript", value: "typescript" },
+  { label: "TSX", value: "tsx" },
+  { label: "JavaScript", value: "javascript" },
+  { label: "Python", value: "python" },
+  { label: "Rust", value: "rust" },
+  { label: "Shell script", value: "bash" },
+  { label: "Terminal", value: "console" },
+  { label: "Vim script", value: "vim" },
+  { label: "Lua", value: "lua" },
+  { label: "AppleScript", value: "applescript" },
+  { label: "SQL", value: "sql" },
+  { label: "GraphQL", value: "graphql" },
+  { label: "JSON", value: "json" },
+  { label: "YAML", value: "yaml" },
+  { label: "HTML", value: "html" },
+  { label: "CSS", value: "css" },
+  { label: "Diff", value: "diff" },
+  { label: "Plain text", value: "text" },
+]
