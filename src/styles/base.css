@@ -194,6 +194,13 @@ a:hover {
 [tabindex="-1"]:focus {
   outline: 0;
 }
+/* No scrollbar, so the ink runs to the edge. Pages still scroll, and code blocks keep theirs. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
 nav,
 main {
   position: relative;
