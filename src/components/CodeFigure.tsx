@@ -1,6 +1,17 @@
+import type { CSSProperties } from "react"
+
 import { CopyButton } from "@/components/CopyButton"
-import { highlight, lineNumbers } from "@/lib/highlight"
+import { highlight, lineNumbers, type Piece } from "@/lib/highlight"
 import type { CodeBlock } from "@/payload-types"
+
+/** How far in a line starts, so that on a phone the rest of it can wrap to just past that. */
+function indent(pieces: Piece[]) {
+  const spaces = pieces
+    .map(({ text }) => text)
+    .join("")
+    .search(/\S/)
+  return spaces > 0 ? ({ "--in": spaces } as CSSProperties) : undefined
+}
 
 export async function CodeFigure({ code, language, filename, highlight: ranges, wrap }: CodeBlock) {
   const lines = await highlight(code.replace(/\s+$/, ""), language)
@@ -12,7 +23,7 @@ export async function CodeFigure({ code, language, filename, highlight: ranges, 
       <pre>
         <code>
           {lines.map((pieces, i) => (
-            <span key={i} className={lit.has(i + 1) ? "on" : undefined}>
+            <span key={i} className={lit.has(i + 1) ? "on" : undefined} style={indent(pieces)}>
               {pieces.map(({ text, kind }, n) =>
                 kind ? (
                   <i key={n} className={kind}>

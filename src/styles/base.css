@@ -197,6 +197,9 @@ a:hover {
 /* No scrollbar, so the ink runs to the edge. Pages still scroll, and code blocks keep theirs. */
 html {
   scrollbar-width: none;
+  /* or iPhones enlarge some lines of code and not others */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 html::-webkit-scrollbar {
   display: none;

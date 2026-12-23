@@ -28,6 +28,7 @@
   display: none;
 }
 .pr {
+  overflow-wrap: break-word;
   margin-top: 44px;
   font: 400 17px/28px var(--f);
   color: var(--rd);
@@ -253,8 +254,28 @@ code {
     --m: 20px;
     border-radius: 0;
   }
-  .cd button {
-    border-radius: 0;
+  /* On a phone long lines wrap, set in from where they start, so none are cut off. No copy button to cover them. */
+  .cd pre {
+    padding: 15px 0 16px;
+    font-size: 12px;
+    line-height: 19.5px;
+  }
+  .cd pre code {
+    width: auto;
+  }
+  .cd pre span {
+    --hang: calc((var(--in, 0) + 2) * 1ch);
+    padding-left: calc(var(--m) + var(--hang));
+    text-indent: calc(-1 * var(--hang));
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-wrap-style: pretty;
+  }
+  .cd > button:first-child {
+    display: none;
+  }
+  .cd figcaption {
+    padding-right: var(--m);
   }
   .pr {
     margin-top: 36px;
