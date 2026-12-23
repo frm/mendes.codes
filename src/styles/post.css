@@ -128,24 +128,37 @@ code {
   line-height: 23px;
   letter-spacing: -0.005em;
 }
-/* long lines scroll under a slim bar, in line with the code */
-.cd pre::-webkit-scrollbar {
+/* whatever scrolls inside a post does it under a slim bar */
+:is(.cd pre, .log, .raw, .out)::-webkit-scrollbar {
+  width: 10px;
   height: 12px;
+}
+:is(.cd pre, .log, .raw, .out)::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--cp) 45%, transparent);
+  background-clip: content-box;
+}
+:is(.cd pre, .log, .raw, .out)::-webkit-scrollbar-thumb:hover {
+  background-color: var(--cp);
+}
+:is(.cd pre, .log, .raw, .out)::-webkit-scrollbar-thumb:horizontal {
+  border-bottom: 8px solid transparent;
+  border-radius: 2px / 2px 2px 10px 10px;
+}
+:is(.cd pre, .log, .raw, .out)::-webkit-scrollbar-thumb:vertical {
+  border-left: 6px solid transparent;
+  border-radius: 8px 2px 2px 8px / 2px;
+}
+:is(.cd pre, .log, .raw, .out)::-webkit-scrollbar-corner {
+  background: none;
 }
 .cd pre::-webkit-scrollbar-track {
   margin-inline: var(--m);
 }
-.cd pre::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--cp) 45%, transparent);
-  background-clip: content-box;
-  border-bottom: 8px solid transparent;
-  border-radius: 2px / 2px 2px 10px 10px;
-}
-.cd pre::-webkit-scrollbar-thumb:hover {
-  background-color: var(--cp);
-}
 @supports not selector(::-webkit-scrollbar) {
-  .cd pre {
+  .cd pre,
+  .log,
+  .raw,
+  .out {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--cp) 45%, transparent) transparent;
   }

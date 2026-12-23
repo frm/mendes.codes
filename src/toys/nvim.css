@@ -11,9 +11,14 @@
 .nv .ed {
   flex: 1;
   min-height: 0;
-  overflow: auto;
+  /* like the real thing, no scrollbars; long lines can still be swiped on a phone */
+  overflow: auto hidden;
+  scrollbar-width: none;
   white-space: pre;
   overflow-wrap: normal;
+}
+.nv .ed::-webkit-scrollbar {
+  display: none;
 }
 .nv .ed b {
   display: inline-block;
