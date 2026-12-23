@@ -1,4 +1,4 @@
-import type { CollectionConfig } from "payload"
+import { APIError, type CollectionConfig } from "payload"
 
 import { signedIn } from "@/lib/access"
 import { refreshAfterChange } from "@/lib/refresh"
@@ -6,9 +6,23 @@ import { refreshAfterChange } from "@/lib/refresh"
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Picture", plural: "Pictures" },
-  admin: { group: "Settings" },
+  admin: { group: "Settings", description: "Up to 4 MB each." },
   access: { read: () => true, create: signedIn, update: signedIn, delete: signedIn },
-  hooks: { afterChange: [refreshAfterChange] },
+  hooks: {
+    beforeOperation: [
+      ({ operation }) => {
+        // Vercel's disk can't be written to, so say what's missing instead of failing oddly.
+        if (operation === "create" && process.env.VERCEL && !process.env.BLOB_READ_WRITE_TOKEN)
+          throw new APIError(
+            "Connect a Blob store to the project on Vercel, with its read-write token.",
+            500,
+            null,
+            true,
+          )
+      },
+    ],
+    afterChange: [refreshAfterChange],
+  },
   upload: {
     staticDir: "media",
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"],

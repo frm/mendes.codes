@@ -182,6 +182,11 @@ a {
 a:hover {
   color: var(--ah);
 }
+/* selected text wears the accent */
+::selection {
+  background: var(--ac);
+  color: var(--bg);
+}
 :focus-visible {
   outline: 2px solid var(--ac);
   outline-offset: 4px;

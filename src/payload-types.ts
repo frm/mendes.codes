@@ -209,6 +209,8 @@ export interface Talk {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Up to 4 MB each.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */

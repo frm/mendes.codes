@@ -2,7 +2,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { postgresAdapter } from "@payloadcms/db-postgres"
-import { cloudStoragePlugin } from "@payloadcms/plugin-cloud-storage"
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob"
 import { buildConfig } from "payload"
 import sharp from "sharp"
 
@@ -12,8 +12,7 @@ import { Posts } from "@/collections/Posts"
 import { Talks } from "@/collections/Talks"
 import { Users } from "@/collections/Users"
 import { About, Home, Look, TalksPage, WritingPage } from "@/globals"
-import { netlifyBlobs } from "@/lib/netlifyBlobs"
-import { siteUrl } from "@/lib/site"
+import { addresses } from "@/lib/site"
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 
@@ -22,7 +21,7 @@ if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is missing. See .en
 
 export default buildConfig({
   // The CMS accepts its sign-in cookie only from these addresses.
-  csrf: [siteUrl, process.env.DEPLOY_PRIME_URL].filter((url) => url !== undefined),
+  csrf: addresses,
   secret: process.env.PAYLOAD_SECRET,
   admin: {
     user: Users.slug,
@@ -39,11 +38,12 @@ export default buildConfig({
     push: false,
   }),
   plugins: [
-    cloudStoragePlugin({
-      // Builds have NETLIFY set. Running functions are only promised SITE_ID.
-      enabled: Boolean(process.env.NETLIFY || process.env.SITE_ID),
+    // Pictures live in Vercel Blob. Without its token, as on your own machine, they go to `media/`.
+    vercelBlobStorage({
+      token: process.env.BLOB_READ_WRITE_TOKEN,
       alwaysInsertFields: true,
-      collections: { media: { adapter: netlifyBlobs, disableLocalStorage: true } },
+      // Pictures are public, so readers get them straight from Vercel's network.
+      collections: { media: { disablePayloadAccessControl: true } },
     }),
   ],
   graphQL: { disable: true },

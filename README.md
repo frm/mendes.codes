@@ -2,7 +2,7 @@
 
 Fernando Mendes's site: writing, talks and about, with black ink drifting through water behind it.
 
-Next.js and [Payload](https://payloadcms.com) in one app, Postgres for the content, Netlify for hosting.
+Next.js and [Payload](https://payloadcms.com) in one app, Postgres for the content, Vercel for hosting.
 
 ## Run it
 
@@ -24,11 +24,16 @@ create the login.
 1. Create a Postgres database. Neon's free plan is enough.
 2. Point your local `.env` at it, run `npm run migrate` and `npm run seed`, then `npm run dev` and create your login at
    `/admin`. **Do this before the first deploy.** Until a login exists, whoever opens `/admin` first can create it.
-3. On Netlify, set `DATABASE_URL` and `PAYLOAD_SECRET` for builds and functions. Once the domain points here, set
-   `SITE_URL` to `https://mendes.codes`.
-4. Deploy. The build runs new migrations and then builds the pages.
+3. Import the repo on Vercel. Before deploying, add `DATABASE_URL` and `PAYLOAD_SECRET` to the Production environment.
+4. In the project's Storage tab, create a **public** Blob store. Tick the option that adds a read-write token, because the
+   CMS needs `BLOB_READ_WRITE_TOKEN`. Deploy again so the site picks it up.
+5. Connect the domain, then deploy once more so the feed and link previews use it.
 
-Pictures uploaded in the CMS go to Netlify Blobs, with no setup. Locally they go to `media/`.
+A push to `main` runs new migrations and then builds the pages. Other branches aren't built, because they would share the
+live database. Functions run in Cleveland (`cle1`), next to a database in AWS's Ohio region. Both choices are in
+`vercel.json`.
+
+Pictures uploaded in the CMS go to Vercel Blob. Locally they go to `media/`.
 
 Every page is built ahead of time, and rebuilt when something is published in the CMS. Visitors never touch the database.
 
