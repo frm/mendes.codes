@@ -3994,7 +3994,7 @@
          "id": "",
          "fields": {
           "linkType": "custom",
-          "url": "/writing/i-always-wanted-to-do-a-screencast",
+          "url": "/blog/i-always-wanted-to-do-a-screencast",
           "newTab": false
          }
         },
@@ -14568,7 +14568,7 @@
          "id": "",
          "fields": {
           "linkType": "custom",
-          "url": "/writing",
+          "url": "/blog",
           "newTab": false
          }
         },

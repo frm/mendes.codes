@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { site } from "@/lib/site"
 
 const pages = [
-  ["/writing", "Writing"],
+  ["/blog", "Writing"],
   ["/talks", "Talks"],
   ["/about", "About"],
 ]

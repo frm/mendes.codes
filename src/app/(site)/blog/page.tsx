@@ -8,7 +8,7 @@ import { optical } from "@/lib/optical"
 
 export async function generateMetadata(): Promise<Metadata> {
   const { intro } = await getGlobal.writing()
-  return { title: "Writing", description: textOf(nodesOf(intro)), alternates: { canonical: "/writing" } }
+  return { title: "Writing", description: textOf(nodesOf(intro)), alternates: { canonical: "/blog" } }
 }
 
 export default async function Writing() {

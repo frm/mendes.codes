@@ -6,7 +6,7 @@ export default function NotFound() {
       <div className="t">
         <h1>Not here</h1>
         <p className="in">
-          This page doesn’t exist, or it moved. <Link href="/writing">Everything I’ve written</Link> is in one place.
+          This page doesn’t exist, or it moved. <Link href="/blog">Everything I’ve written</Link> is in one place.
         </p>
       </div>
     </section>

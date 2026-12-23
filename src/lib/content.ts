@@ -74,4 +74,4 @@ export const getTalks = cache(async () => {
 })
 
 type Listed = Pick<Post, "kind" | "url" | "slug">
-export const hrefOf = (post: Listed) => (post.kind === "link" && post.url ? post.url : `/writing/${post.slug}`)
+export const hrefOf = (post: Listed) => (post.kind === "link" && post.url ? post.url : `/blog/${post.slug}`)

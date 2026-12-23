@@ -33,7 +33,7 @@ type Link = { url?: string; linkType?: string; doc?: { value?: unknown } }
 function address({ url, linkType, doc }: Link = {}) {
   if (linkType !== "internal") return url || "#"
   const to = doc?.value as Parameters<typeof hrefOf>[0] | undefined
-  return to?.slug ? hrefOf(to) : "/writing"
+  return to?.slug ? hrefOf(to) : "/blog"
 }
 
 /** On About, the links to Fernando himself start with an icon. */

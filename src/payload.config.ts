@@ -40,7 +40,8 @@ export default buildConfig({
   }),
   plugins: [
     cloudStoragePlugin({
-      enabled: Boolean(process.env.NETLIFY),
+      // Builds have NETLIFY set. Running functions are only promised SITE_ID.
+      enabled: Boolean(process.env.NETLIFY || process.env.SITE_ID),
       alwaysInsertFields: true,
       collections: { media: { adapter: netlifyBlobs, disableLocalStorage: true } },
     }),

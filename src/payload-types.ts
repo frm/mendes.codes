@@ -163,7 +163,7 @@ export interface Post {
   } | null;
   publishedAt: string;
   /**
-   * mendes.codes/writing/… Made from the title if left empty.
+   * mendes.codes/blog/… Made from the title if left empty.
    */
   slug: string;
   /**

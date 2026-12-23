@@ -20,7 +20,7 @@ ${post.summary ? `<description>${escape(post.summary)}</description>` : ""}
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>${site.name}</title>
-<link>${siteUrl}/writing</link>
+<link>${siteUrl}/blog</link>
 <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Writing by ${site.name}</description>
 <language>en</language>

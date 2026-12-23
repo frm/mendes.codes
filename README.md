@@ -48,7 +48,7 @@ Every page is built ahead of time, and rebuilt when something is published in th
 1. Add its markup and a label to `src/toys/toys.json`.
 2. Write `src/toys/<script>.js` with a `mount(post, signal)` function. `signal` fires when the reader leaves, so stop
    timers and listeners then. List the script in `src/components/Play.tsx`.
-3. Import its styles in `src/app/(site)/writing/[slug]/page.tsx`.
+3. Import its styles in `src/app/(site)/blog/[slug]/page.tsx`.
 
 It then shows up under Toy in the CMS editor.
 

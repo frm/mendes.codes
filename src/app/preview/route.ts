@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   const mode = await draftMode()
   if (request.nextUrl.searchParams.has("leave")) {
     mode.disable()
-    redirect("/writing")
+    redirect("/blog")
   }
 
   const payload = await getPayload({ config })
@@ -20,5 +20,5 @@ export async function GET(request: NextRequest) {
   const slug = request.nextUrl.searchParams.get("slug") ?? ""
   if (!/^[a-z0-9-]+$/.test(slug)) return new Response("Give the post an address first.", { status: 400 })
   mode.enable()
-  redirect(`/writing/${slug}`)
+  redirect(`/blog/${slug}`)
 }

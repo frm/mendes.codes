@@ -54,7 +54,7 @@ export const Posts: CollectionConfig = {
       required: true,
       unique: true,
       index: true,
-      admin: { position: "sidebar", description: "mendes.codes/writing/… Made from the title if left empty." },
+      admin: { position: "sidebar", description: "mendes.codes/blog/… Made from the title if left empty." },
       hooks: {
         beforeValidate: [
           ({ value, data }) =>
