@@ -3,5 +3,7 @@
   "framework": "nextjs",
   "buildCommand": "npm run deploy",
   "regions": ["cle1"],
-  "ignoreCommand": "[ \"$VERCEL_ENV\" != \"production\" ]"
+  "git": {
+    "deploymentEnabled": { "main": true, "**": false }
+  }
 }
