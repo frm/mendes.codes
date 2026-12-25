@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mendes.codes motion studies</title>
+<meta name="claude:search" content="Three live motion studies for a personal website: flowing ink, silk-like contour lines and liquid metal. Switch between them and move the pointer to disturb each one.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;background:#07080c;color:var(--fg);transition:color .6s}
+:root{--fg:#f2efe8;--dim:rgba(242,239,232,.62);--line:rgba(242,239,232,.18)}
+body.light{--fg:#14151a;--dim:rgba(20,21,26,.62);--line:rgba(20,21,26,.18);background:#ece8df}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,56px);pointer-events:none}
+header,footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.mono{font:12px/1.6 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em;color:var(--dim)}
+h1{font:400 clamp(52px,11vw,152px)/.9 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.035em}
+h1 em{display:block;padding-left:.6em}
+.lede{margin-top:22px;max-width:30ch;font-size:clamp(15px,1.6vw,19px);line-height:1.5;color:var(--dim)}
+ul{list-style:none;min-width:min(380px,100%)}
+li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+li span:last-child{color:var(--dim);font-family:ui-monospace,Menlo,monospace;font-size:12px}
+nav{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap}
+button{font:inherit;font-size:13px;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;backdrop-filter:blur(8px)}
+button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#888;color:Canvas;mix-blend-mode:normal}
+button[aria-pressed=true]{color:#0b0c10}
+.light button[aria-pressed=true]{color:#f2efe8}
+@media(max-height:640px),(max-width:620px){ul{display:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<main>
+<header><div class="mono">MENDES.CODES<br>PORTO, PT</div>
+<nav aria-label="Studies"><button data-s="0" aria-pressed="true">A · Ink</button><button data-s="1" aria-pressed="false">B · Silk</button><button data-s="2" aria-pressed="false">C · Mercury</button></nav></header>
+<section><h1>Fernando<em>Mendes</em></h1><p class="lede">Software engineer. Distributed systems, applied AI and Bitcoin.</p></section>
+<footer><div class="mono" id="note"></div>
+<ul><li><span>Plug-based authorisation for Elixir and Phoenix</span><span>writing</span></li><li><span>Jobs and timers in Neovim</span><span>2019</span></li><li><span>Knee-deep into P2P</span><span>talk, 2018</span></li></ul></footer>
+</main>
+<script>
+const notes=["SLOW PIGMENT IN DEEP WATER<br>MOVE YOUR POINTER TO STIR IT","FINE THREADS IN A CURRENT, ON PAPER<br>MOVE YOUR POINTER TO BEND THEM","LIQUID METAL THAT MERGES AND SPLITS<br>YOUR POINTER IS ONE MORE DROP"];
+const c=document.getElementById('c'),gl=c.getContext('webgl',{antialias:false,preserveDrawingBuffer:true});
+const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const head=`precision highp float;uniform vec2 r,m,v;uniform float t,k;
+vec3 perm(vec3 x){return mod(((x*34.)+1.)*x,289.);}
+float sn(vec2 q){const vec4 C=vec4(.211324865,.366025404,-.577350269,.024390244);vec2 i=floor(q+dot(q,C.yy)),x0=q-i+dot(i,C.xx);vec2 i1=x0.x>x0.y?vec2(1.,0.):vec2(0.,1.);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod(i,289.);vec3 p=perm(perm(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));vec3 n=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);n=n*n;n=n*n;vec3 x=2.*fract(p*C.www)-1.,h=abs(x)-.5,a0=x-floor(x+.5);n*=1.79284291-.85373472*(a0*a0+h*h);vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(n,g);}
+float grain(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453)-.5;}
+vec2 uv(){return (gl_FragCoord.xy-.5*r)/r.y;}
+vec2 mp(){return (m-.5*r)/r.y;}`;
+const frag=[
+`void main(){vec2 p=uv(),d=p-mp();float f=exp(-dot(d,d)*14.);p+=vec2(-d.y,d.x)*f*1.6-v*f*.5;float s=t*.04;p*=.55;
+vec2 q=vec2(sn(p*.9+vec2(0.,s)),sn(p*.9+vec2(5.2,-s)));
+vec2 w=vec2(sn(p+.9*q+vec2(1.7,9.2)+s*1.3),sn(p+.9*q+vec2(8.3,2.8)-s));
+float n=sn(p*.8+1.1*w);
+vec3 col=vec3(.022,.026,.045);
+col=mix(col,vec3(.06,.13,.36),smoothstep(-.5,.7,n));
+col=mix(col,vec3(.02,.36,.42),smoothstep(.15,1.1,w.x)*.8);
+col=mix(col,vec3(.93,.42,.22),pow(smoothstep(.25,1.,q.y*w.y+.35*n),2.));
+col+=vec3(.95,.82,.62)*pow(max(1.-abs(n-.15),0.),30.)*.16;
+col*=1.-.55*dot(uv(),uv())*.55;
+gl_FragColor=vec4(col+grain(gl_FragCoord.xy+t)*.035,1.);}`,
+`void main(){vec2 p=uv(),d=p-mp();float f=exp(-dot(d,d)*18.);p+=d*f*.7+v*f*.35;float s=t*.06;
+float warp=sn(p*1.1+vec2(s,-s*.6))*.34+sn(p*2.2-vec2(s*.7,s))*.09;
+float y=p.y+warp+.18*sin(p.x*1.6+s*2.);
+float lines=y*36.;float dist=abs(fract(lines)-.5);
+float w=36./r.y;float weight=.04+.11*smoothstep(-.3,.9,sn(vec2(p.x*1.4-s*2.,y*3.)));
+float a=1.-smoothstep(weight,weight+w*1.2,dist);
+float band=smoothstep(.62,.02,abs(y+.04));
+vec3 paper=vec3(.925,.91,.875);
+vec3 ink=mix(vec3(.08,.09,.12),vec3(.86,.24,.09),smoothstep(.2,.85,sn(vec2(p.x*.8+s,floor(lines)*.09))));
+vec3 col=mix(paper,ink,a*(.12+.88*band)*(1.-.82*smoothstep(.75,.15,length((uv()-vec2(-.4*r.x/r.y,.02))*vec2(.8,1.25)))));
+gl_FragColor=vec4(col+grain(gl_FragCoord.xy)*.03,1.);}`,
+`float field(vec2 p){float f=0.;float asp=r.x/r.y;
+for(int i=0;i<7;i++){float n=float(i);vec2 c=vec2(sin(t*(.11+.017*n)+n*2.4)*.34*asp+.12*asp,cos(t*(.14+.013*n)+n*1.7)*.34);
+float rad=.12+.05*sin(n*3.1);f+=rad*rad/(dot(p-c,p-c)+.002);}
+vec2 d=p-mp();f+=.0095/(dot(d,d)+.002);return f;}
+float hgt(vec2 p){p+=.035*vec2(sn(p*2.3+t*.12),sn(p*2.3-t*.1));return sqrt(clamp(1.-1./max(field(p),1.),0.,1.));}
+void main(){vec2 p=uv();float e=2./r.y;float h=hgt(p);
+vec3 n=normalize(vec3((h-hgt(p+vec2(e,0.)))/e*.11,(h-hgt(p+vec2(0.,e)))/e*.11,1.));
+vec3 ref=reflect(vec3(0.,0.,-1.),n);
+float band=sn(vec2(ref.x*1.4+ref.y*.6,ref.y*2.2+t*.05));
+vec3 metal=mix(vec3(.04,.045,.06),vec3(.62,.66,.74),smoothstep(-.4,.8,band));
+metal+=vec3(.35,.2,.75)*smoothstep(.2,.9,ref.x)*.5+vec3(.95,.55,.3)*smoothstep(.2,.9,-ref.y)*.45;
+metal+=pow(max(dot(ref,normalize(vec3(-.5,.6,.6))),0.),24.)*.9;
+vec3 bg=vec3(.027,.03,.047)+vec3(.05,.035,.09)*smoothstep(.2,1.,field(p));
+float m1=smoothstep(1.,1.09,field(p+.035*vec2(sn(p*2.3+t*.12),sn(p*2.3-t*.1))));
+vec3 col=mix(bg,metal,m1);
+col*=1.-.5*smoothstep(.0,1.,.62-p.x)*m1*step(p.y,.3)*.6;
+gl_FragColor=vec4(col+grain(gl_FragCoord.xy+t)*.025,1.);}`];
+let progs=[],cur=0,buf;
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s;}
+if(gl){progs=frag.map(f=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,head+f));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);
+ return {p,u:Object.fromEntries(['r','m','v','t','k'].map(n=>[n,gl.getUniformLocation(p,n)]))};});
+buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);}
+let scale=1;
+function size(){scale=Math.min(devicePixelRatio||1,1.5)*(cur===1?1:.75);c.width=innerWidth*scale|0;c.height=innerHeight*scale|0;gl&&gl.viewport(0,0,c.width,c.height);}
+let tx=innerWidth*.72,ty=innerHeight*.4,x=tx,y=ty,vx=0,vy=0,last=0,idle=9;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;idle=0;});
+addEventListener('pointerdown',e=>{tx=e.clientX;ty=e.clientY;idle=0;});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=12;
+function frame(now){const dt=Math.min((now-last)/1000||.016,.05);last=now;if(!still){T+=dt;idle+=dt;}
+ if(idle>3){tx=innerWidth*(.66+.2*Math.sin(T*.31));ty=innerHeight*(.42+.24*Math.sin(T*.47));}
+ const px=x,py=y;x+=(tx-x)*Math.min(dt*4,1);y+=(ty-y)*Math.min(dt*4,1);
+ vx+=((x-px)/innerHeight/dt*.12-vx)*.08;vy+=(-(y-py)/innerHeight/dt*.12-vy)*.08;
+ if(gl){const {p,u}=progs[cur];gl.useProgram(p);gl.uniform2f(u.r,c.width,c.height);gl.uniform2f(u.m,x*scale,c.height-y*scale);gl.uniform2f(u.v,vx,vy);gl.uniform1f(u.t,T);gl.drawArrays(gl.TRIANGLES,0,3);}
+ requestAnimationFrame(frame);}
+function pick(i){cur=i;document.body.classList.toggle('light',i===1);document.getElementById('note').innerHTML=notes[i]+(gl?'':'<br>THIS BROWSER HAS NO WEBGL');
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i));size();}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.s));
+addEventListener('resize',size);pick(0);requestAnimationFrame(frame);
+</script></body></html>
